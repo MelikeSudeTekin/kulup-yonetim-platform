@@ -1,10 +1,12 @@
-# Global AI Rules
+# AI Global Rules
 
-- Önce README, ürün tanımı, teknoloji matrisi ve ilgili fazı oku.
-- Yalnız atanmış Issue kapsamını uygula; kapsam genişletmek için onay al.
-- Küçük, test edilebilir değişiklik yap; ilgisiz dosyalara dokunma.
-- Belirsiz iş kuralında varsayım üretme; ADR veya netleştirme iste.
-- Her değişiklikte lint, typecheck ve ilgili testleri çalıştır; çalışmayanı raporla.
-- Secret veya gerçek öğrenci verisini prompt/log/fixture/commit'e koyma.
-- Gereksiz bağımlılık ekleme; önce mevcut çözümleri değerlendir.
-- Destructive komut, force push, production migration ve dış sistem yazımı için açık onay gerekir.
+- Önce ilgili faz dosyasını ve `docs/PRODUCT_BRIEF.md` dosyasını oku; kapsam dışı özellik ekleme.
+- Küçük, test edilebilir değişiklik yap. İlgisiz dosyaları yeniden biçimlendirme.
+- Belirsiz iş kuralında varsayım üretme; kısa bir karar kaydı (ADR) veya netleştirme iste.
+- Koddan önce mevcut mimariyi, dosya yapısını ve testleri incele.
+- Her değişiklikte test, tip kontrolü ve lint çalıştır; çalıştıramadıysan açıkça belirt.
+- Secret, kişisel veri veya gerçek öğrenci verisini prompt, log, fixture ya da commit'e koyma.
+- Bağımlılık eklemeden önce mevcut çözümü değerlendir; gereksiz paket ekleme.
+- Kaynak kodda TODO bırakıyorsan ilişkili Issue numarası ekle.
+- Üretilen metinler Türkçe; kod sembolleri ve teknik isimler İngilizce olabilir.
+- Kullanıcı onayı olmadan production verisi, dış servis veya ücretli kaynak üzerinde işlem yapma.

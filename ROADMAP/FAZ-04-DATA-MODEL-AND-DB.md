@@ -1,16 +1,17 @@
-# Faz 4 - Veri Modeli ve DB
+# Faz 4 - Veri Modeli ve Veritabanı
 
 ## Hedef
-Domain şeması ve migration düzeni kur.
+Temel domain şemasını ve güvenli migration düzenini oluşturmak.
 
 ## TODO
-- [ ] User/University/Club
-- [ ] membership başvuruları
-- [ ] event/venue
-- [ ] meeting/decision/task
-- [ ] notification/survey/audit log
-- [ ] indeks ve constraint
-- [ ] Prisma migration/seed ekle.
+- [ ] User, University, Club ve role modellerini tasarla.
+- [ ] ClubMembership ve MembershipApplication modellerini ekle.
+- [ ] Event, Venue, Meeting, Decision ve Task modellerini ekle.
+- [ ] Notification, Survey, SurveyResponse ve AuditLog modellerini ekle.
+- [ ] İlişki, unique, check ve arama indekslerini tanımla.
+- [ ] Prisma migration ve seed verisi oluştur.
+- [ ] Yedekleme ve migration rollback yaklaşımını dokümante et.
 
-## Çıkış kriteri
-- [ ] Temiz DB migration'ı başarılı ve bütünlük kuralları testli.
+## Çıkış kriterleri
+- [ ] Migration temiz veritabanında başarıyla uygulanır.
+- [ ] Şema kritik bütünlük kurallarını korur.

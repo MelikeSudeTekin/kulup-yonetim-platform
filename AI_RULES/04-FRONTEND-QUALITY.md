@@ -1,8 +1,11 @@
-# Frontend Design Quality
+# Frontend Design Quality Rules
 
-- Renk, tipografi, spacing, radius ve elevation token'larından tasarım sistemi kur.
-- Tutarlı grid/hiyerarşi; dekorasyon görev akışının önüne geçmesin.
-- Loading, empty, error, success ve disabled durumlarını tasarla.
-- Küçük tekrar kullanılabilir bileşenler; erişilebilir form, tablo, modal ve takvim.
-- Gerçek içerikle mobil/desktop test et; UI PR'ına ekran görüntüsü ekle.
-- Görseller optimize ve lisansı belirli olmalı.
+- Tasarım sistemi kur: renk token'ları, tipografi ölçeği, spacing, radius, elevation.
+- Tutarlı grid, hizalama ve boşluk; rastgele dekorasyon veya aşırı gradient kullanma.
+- Önce içerik hiyerarşisi ve görev akışı; estetik, kullanılabilirliği gölgelememeli.
+- Tasarım referansı olmadan bileşen kopyalama; tekrar kullanılabilir, küçük bileşenler oluştur.
+- Loading, empty, error, success ve disabled durumlarının her biri tasarlanmalı.
+- Responsive kırılımlar gerçek içerikle test edilmeli; yatay taşma kabul edilmez.
+- Form, tablo, modal, dropdown ve takvim bileşenlerinde klavye ve screen reader desteği.
+- Görsel varlıklar optimize edilmeli; lisansı belirsiz görsel kullanılmamalı.
+- UI PR'larında masaüstü ve mobil ekran görüntüsü ekle.
