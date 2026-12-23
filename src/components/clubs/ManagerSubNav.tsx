@@ -4,7 +4,7 @@ interface ManagerSubNavProps {
   clubId: string;
   clubName: string;
   clubSlug: string;
-  activeTab: "profile" | "applications" | "members";
+  activeTab: "profile" | "applications" | "members" | "events";
 }
 
 export function ManagerSubNav({
@@ -21,6 +21,11 @@ export function ManagerSubNav({
       href: `/yonetim/${clubId}/basvurular`,
     },
     { id: "members", label: "Üyeler", href: `/yonetim/${clubId}/uyeler` },
+    {
+      id: "events",
+      label: "Etkinlikler",
+      href: `/yonetim/${clubId}/etkinlikler`,
+    },
   ] as const;
 
   return (

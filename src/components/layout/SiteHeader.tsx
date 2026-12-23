@@ -23,6 +23,12 @@ export async function SiteHeader() {
             >
               Kulüpler
             </Link>
+            <Link
+              href="/takvim"
+              className="font-medium text-slate-700 hover:text-blue-700"
+            >
+              Takvim
+            </Link>
             {user && (
               <Link
                 href="/yonetim"

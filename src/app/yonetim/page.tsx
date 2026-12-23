@@ -123,6 +123,12 @@ export default async function ManagementIndexPage() {
                   >
                     Üyeler
                   </Link>
+                  <Link
+                    href={`/yonetim/${club.id}/etkinlikler`}
+                    className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-100"
+                  >
+                    Etkinlikler
+                  </Link>
                 </div>
               </div>
             ))}

@@ -4,15 +4,15 @@
 Etkinlik yönetimi ve kampüs ortak takvimini güvenilir hale getirmek.
 
 ## TODO
-- [ ] Etkinlik oluşturma/düzenleme/yayınlama akışını ekle.
-- [ ] Tarihleri UTC sakla, `Europe/Istanbul` göster.
-- [ ] Ortak takvimde kulüp ve kategori filtreleri ekle.
-- [ ] Mekân, zaman aralığı ve çakışma kapsamı kurallarını tanımla.
-- [ ] Sunucu tarafında interval overlap kontrolü uygula.
-- [ ] Yarış koşullarını transaction/locking veya DB constraint ile çöz.
-- [ ] Çakışmada açıklayıcı uyarı ve alternatif saat önerisi göster.
-- [ ] Aynı anda etkinlik oluşturan istekler için integration test yaz.
+- [x] Etkinlik oluşturma/düzenleme/yayınlama akışını ekle.
+- [x] Tarihleri UTC sakla, `Europe/Istanbul` göster.
+- [x] Ortak takvimde kulüp ve kategori filtreleri ekle.
+- [x] Mekân, zaman aralığı ve çakışma kapsamı kurallarını tanımla.
+- [x] Sunucu tarafında interval overlap kontrolü uygula.
+- [x] Yarış koşullarını transaction/locking veya DB constraint ile çöz.
+- [x] Çakışmada açıklayıcı uyarı ve alternatif saat önerisi göster.
+- [x] Aynı anda etkinlik oluşturan istekler için integration test yaz.
 
 ## Çıkış kriterleri
-- [ ] UI ve API aynı çakışma kuralını uygular.
-- [ ] Eşzamanlı istek testleri tutarlı sonuç verir.
+- [x] UI ve API aynı çakışma kuralını uygular.
+- [x] Eşzamanlı istek testleri tutarlı sonuç verir.
