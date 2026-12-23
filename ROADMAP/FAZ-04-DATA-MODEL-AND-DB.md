@@ -4,14 +4,14 @@
 Temel domain şemasını ve güvenli migration düzenini oluşturmak.
 
 ## TODO
-- [ ] User, University, Club ve role modellerini tasarla.
-- [ ] ClubMembership ve MembershipApplication modellerini ekle.
-- [ ] Event, Venue, Meeting, Decision ve Task modellerini ekle.
-- [ ] Notification, Survey, SurveyResponse ve AuditLog modellerini ekle.
-- [ ] İlişki, unique, check ve arama indekslerini tanımla.
-- [ ] Prisma migration ve seed verisi oluştur.
-- [ ] Yedekleme ve migration rollback yaklaşımını dokümante et.
+- [x] User, University, Club ve role modellerini tasarla.
+- [x] ClubMembership ve MembershipApplication modellerini ekle.
+- [x] Event, Venue, Meeting, Decision ve Task modellerini ekle.
+- [x] Notification, Survey, SurveyResponse ve AuditLog modellerini ekle.
+- [x] İlişki, unique, check ve arama indekslerini tanımla.
+- [x] Prisma migration ve seed verisi oluştur.
+- [x] Yedekleme ve migration rollback yaklaşımını dokümante et.
 
 ## Çıkış kriterleri
-- [ ] Migration temiz veritabanında başarıyla uygulanır.
-- [ ] Şema kritik bütünlük kurallarını korur.
+- [ ] Migration temiz veritabanında başarıyla uygulanır. *(Yerel makinede Docker/PostgreSQL kurulu olmadığı için canlı DB üzerinde henüz çalıştırılmadı; SQL üretimi ve şema doğrulaması tamamlandı.)*
+- [x] Şema kritik bütünlük kurallarını korur.
