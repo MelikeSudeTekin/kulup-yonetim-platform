@@ -11,7 +11,8 @@ interface ManagerSubNavProps {
     | "events"
     | "announcements"
     | "meetings"
-    | "tasks";
+    | "tasks"
+    | "surveys";
 }
 
 export function ManagerSubNav({
@@ -44,6 +45,7 @@ export function ManagerSubNav({
       href: `/yonetim/${clubId}/toplantilar`,
     },
     { id: "tasks", label: "Görevler", href: `/yonetim/${clubId}/gorevler` },
+    { id: "surveys", label: "Anketler", href: `/yonetim/${clubId}/anketler` },
   ] as const;
 
   return (

@@ -3,6 +3,7 @@ import {
   EventVisibility,
   MembershipStatus,
   RsvpStatus,
+  SurveyStatus,
   UserRole,
 } from "@prisma/client";
 import Link from "next/link";
@@ -46,6 +47,7 @@ export default async function EventDetailPage({ params }: EventDetailPageProps) 
       _count: {
         select: {
           rsvps: { where: { status: RsvpStatus.GOING } },
+          surveys: { where: { status: SurveyStatus.PUBLISHED } },
         },
       },
     },
@@ -167,6 +169,16 @@ export default async function EventDetailPage({ params }: EventDetailPageProps) 
               canRsvpRole={user?.role === UserRole.STUDENT}
               currentStatus={userRsvp?.status ?? null}
             />
+            {event._count.surveys > 0 && (
+              <div className="mt-4">
+                <Link
+                  href={`/etkinlikler/${event.id}/anket`}
+                  className="inline-block rounded-lg border border-blue-200 bg-blue-50 px-4 py-2 text-sm font-semibold text-blue-700 hover:bg-blue-100"
+                >
+                  Etkinlik Sonrası Anketi Doldur →
+                </Link>
+              </div>
+            )}
           </div>
         </article>
       </main>

@@ -4,13 +4,13 @@
 Etkinlik sonrası geri bildirim ve ölçülebilir katılım toplamak.
 
 ## TODO
-- [ ] Anket şablonu ve soru tiplerini belirle.
-- [ ] Etkinlik sonrası anket yayınlama akışını ekle.
-- [ ] Yanıt gönderimi ve tekrar yanıt politikasını uygula.
-- [ ] Anonim yanıt gerekiyorsa kimlik/yanıt ayrımını tasarla.
-- [ ] Sonuç özetlerini yetkili yöneticilere göster.
-- [ ] Veri minimizasyonu ve saklama süresini belirle.
+- [x] Anket şablonu ve soru tiplerini belirle.
+- [x] Etkinlik sonrası anket yayınlama akışını ekle.
+- [x] Yanıt gönderimi ve tekrar yanıt politikasını uygula.
+- [x] Anonim yanıt gerekiyorsa kimlik/yanıt ayrımını tasarla.
+- [x] Sonuç özetlerini yetkili yöneticilere göster.
+- [x] Veri minimizasyonu ve saklama süresini belirle.
 
 ## Çıkış kriterleri
-- [ ] Öğrenci anketi yanıtlayabilir.
-- [ ] Yetkili yönetici toplu sonuçları görebilir.
+- [x] Öğrenci anketi yanıtlayabilir.
+- [x] Yetkili yönetici toplu sonuçları görebilir.
