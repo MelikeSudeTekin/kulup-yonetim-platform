@@ -4,13 +4,13 @@
 Roller, kullanıcı yolculukları ve ekran gereksinimlerini netleştirmek.
 
 ## TODO
-- [ ] Öğrenci, kulüp yöneticisi, koordinatör ve admin yetkilerini matrise dök.
-- [ ] Öğrenci ve yönetici akışlarını çiz.
-- [ ] Sayfa envanteri ve navigasyon ağacını çıkar.
-- [ ] Tasarım token'larını ve UI kitini tanımla.
-- [ ] WCAG 2.2 AA kontrol listesini oluştur.
-- [ ] Takvim ve çakışma davranışını ürün kuralı olarak yaz.
+- [x] Öğrenci, kulüp yöneticisi, koordinatör ve admin yetkilerini matrise dök. (`docs/ux/ROL-YETKI-MATRISI.md`)
+- [x] Öğrenci ve yönetici akışlarını çiz. (`docs/ux/KULLANICI-AKISLARI.md`)
+- [x] Sayfa envanteri ve navigasyon ağacını çıkar. (`docs/ux/SAYFA-ENVANTERI-VE-NAVIGASYON.md`)
+- [x] Tasarım token'larını ve UI kitini tanımla. (`docs/ux/TASARIM-SISTEMI-VE-UI-KIT.md`)
+- [x] WCAG 2.2 AA kontrol listesini oluştur. (`docs/ux/WCAG-2.2-AA-KONTROL-LISTESI.md`)
+- [x] Takvim ve çakışma davranışını ürün kuralı olarak yaz. (`docs/ux/TAKVIM-VE-CAKISMA-KURALLARI.md`)
 
 ## Çıkış kriterleri
-- [ ] Onaylı rol matrisi ve kullanıcı akışları.
-- [ ] Mobil/desktop wireframe ve temel tasarım sistemi.
+- [x] Onaylı rol matrisi ve kullanıcı akışları. (`docs/ux/ROL-YETKI-MATRISI.md`, `docs/ux/KULLANICI-AKISLARI.md`)
+- [x] Mobil/desktop wireframe ve temel tasarım sistemi. (`docs/ux/SAYFA-ENVANTERI-VE-NAVIGASYON.md`, `docs/ux/TASARIM-SISTEMI-VE-UI-KIT.md`)
