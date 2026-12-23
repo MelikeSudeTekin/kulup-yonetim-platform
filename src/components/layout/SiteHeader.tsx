@@ -43,6 +43,22 @@ export async function SiteHeader() {
                 >
                   Yönetim
                 </Link>
+                {(user.role === "COORDINATOR" || user.role === "ADMIN") && (
+                  <Link
+                    href="/koordinator"
+                    className="font-medium text-slate-700 hover:text-blue-700"
+                  >
+                    Koordinatör
+                  </Link>
+                )}
+                {user.role === "ADMIN" && (
+                  <Link
+                    href="/admin"
+                    className="font-medium text-slate-700 hover:text-blue-700"
+                  >
+                    Admin
+                  </Link>
+                )}
               </>
             )}
           </nav>
