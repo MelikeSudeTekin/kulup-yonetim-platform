@@ -30,12 +30,20 @@ export async function SiteHeader() {
               Takvim
             </Link>
             {user && (
-              <Link
-                href="/yonetim"
-                className="font-medium text-slate-700 hover:text-blue-700"
-              >
-                Yönetim
-              </Link>
+              <>
+                <Link
+                  href="/bildirimler"
+                  className="font-medium text-slate-700 hover:text-blue-700"
+                >
+                  Bildirimler
+                </Link>
+                <Link
+                  href="/yonetim"
+                  className="font-medium text-slate-700 hover:text-blue-700"
+                >
+                  Yönetim
+                </Link>
+              </>
             )}
           </nav>
         </div>

@@ -4,13 +4,13 @@
 Öğrencilerin ilgili kulüp gelişmelerinden zamanında haberdar olmasını sağlamak.
 
 ## TODO
-- [ ] Kulüp duyurusu oluşturma ve yayınlama akışını ekle.
-- [ ] Uygulama içi bildirim kutusu oluştur.
-- [ ] Okundu/okunmadı ve bildirim tercihlerini ekle.
-- [ ] E-posta adaptörü için şablon ve kuyruk sınırını tanımla.
-- [ ] Tekrarlı bildirimleri engelle (idempotency).
-- [ ] Bildirim erişim ve teslimat testleri yaz.
+- [x] Kulüp duyurusu oluşturma ve yayınlama akışını ekle.
+- [x] Uygulama içi bildirim kutusu oluştur.
+- [x] Okundu/okunmadı ve bildirim tercihlerini ekle.
+- [x] E-posta adaptörü için şablon ve kuyruk sınırını tanımla.
+- [x] Tekrarlı bildirimleri engelle (idempotency).
+- [x] Bildirim erişim ve teslimat testleri yaz.
 
 ## Çıkış kriterleri
-- [ ] Öğrenci yalnızca erişebildiği kulüplerin bildirimlerini görür.
-- [ ] Bildirim tercihleri uygulanır.
+- [x] Öğrenci yalnızca erişebildiği kulüplerin bildirimlerini görür.
+- [x] Bildirim tercihleri uygulanır.
