@@ -34,7 +34,7 @@ test.describe("Core platform E2E flows", () => {
   }) => {
     await page.goto("/giris");
     await expect(page.getByLabel("E-posta Adresi")).toBeVisible();
-    await expect(page.getByLabel("Parola")).toBeVisible();
+    await expect(page.getByLabel("Parola", { exact: true })).toBeVisible();
 
     await page.goto("/kayit");
     await expect(page.getByLabel("Ad Soyad")).toBeVisible();

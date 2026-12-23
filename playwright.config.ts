@@ -11,14 +11,16 @@ export default defineConfig({
     baseURL,
     trace: "on-first-retry",
   },
-  webServer: process.env.PLAYWRIGHT_BASE_URL
-    ? undefined
+  ...(process.env.PLAYWRIGHT_BASE_URL
+    ? {}
     : {
-        command: "npm run start",
-        url: "http://127.0.0.1:3000/api/health",
-        reuseExistingServer: !process.env.CI,
-        timeout: 60_000,
-      },
+        webServer: {
+          command: "npm run start",
+          url: "http://127.0.0.1:3000/api/health",
+          reuseExistingServer: !process.env.CI,
+          timeout: 60_000,
+        },
+      }),
   projects: [
     {
       name: "chromium",
