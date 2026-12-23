@@ -1,0 +1,25 @@
+services:
+  postgres:
+    image: postgres:17.5-alpine
+    container_name: kampus-postgres
+    restart: unless-stopped
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-kampus}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-kampus_dev_password}
+      POSTGRES_DB: ${POSTGRES_DB:-kampus_platform}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "pg_isready -U ${POSTGRES_USER:-kampus} -d ${POSTGRES_DB:-kampus_platform}",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres_data:

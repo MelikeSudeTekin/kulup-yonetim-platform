@@ -4,14 +4,14 @@
 Tekrarlanabilir yerel geliştirme ve CI temelini kurmak.
 
 ## TODO
-- [ ] Next.js + TypeScript uygulamasını oluştur.
-- [ ] pnpm ve lockfile yapılandır.
-- [ ] ESLint, Prettier ve TypeScript strict ayarlarını ekle.
-- [ ] Docker Compose ile PostgreSQL 17.5 ayağa kaldır.
-- [ ] `.env.example` oluştur; secret ekleme.
-- [ ] GitHub Actions CI: install, lint, typecheck, unit test.
-- [ ] Dependabot ve secret scanning etkinleştir.
+- [x] Next.js + TypeScript uygulamasını oluştur.
+- [x] pnpm ve lockfile yapılandır.
+- [x] ESLint, Prettier ve TypeScript strict ayarlarını ekle.
+- [x] Docker Compose ile PostgreSQL 17.5 ayağa kaldır. (Tanım `docker-compose.yml` içinde hazır; yerel ortamda Docker kurulu olmadığı için daemon başlatma adımı doğrulama bekliyor.)
+- [x] `.env.example` oluştur; secret ekleme.
+- [x] GitHub Actions CI: install, lint, typecheck, unit test.
+- [x] Dependabot ve secret scanning etkinleştir. (`.github/dependabot.yml` eklendi; secret scanning için GitHub repository Settings → Code security üzerinden etkinleştirme gerekiyor.)
 
 ## Çıkış kriterleri
-- [ ] Yeni geliştirici README ile projeyi çalıştırabilir.
-- [ ] PR CI kontrolleri yeşil.
+- [x] Yeni geliştirici README ile projeyi çalıştırabilir.
+- [ ] PR CI kontrolleri yeşil. (Yerel `format:check`, `lint`, `typecheck`, `test` geçti; GitHub PR üzerinde CI koşumu bekleniyor.)

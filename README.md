@@ -25,4 +25,41 @@ Dokümantasyon değişiklikleri [PR #1](https://github.com/MelikeSudeTekin/kulup
 3. Her fazı ayrı GitHub Issue veya milestone olarak takip edin.
 4. Tamamlanan TODO maddelerini `[x]` yapın; kapsam değişikliklerini ADR ile kaydedin.
 
+## Yerel geliştirme kurulumu
+
+### Gereksinimler
+- Node.js `22.16.0`+ (`.nvmrc` ile uyumlu)
+- pnpm `10.12.1` (`corepack enable` ile etkinleştirilebilir)
+- Docker Desktop / Docker Compose (yerel PostgreSQL `17.5` için)
+
+### Adımlar
+1. Ortam değişkenleri dosyasını oluşturun:
+   ```bash
+   cp .env.example .env
+   ```
+   > `.env` dosyası `.gitignore` içindedir; gerçek secret veya üretim verisi eklemeyin.
+2. Bağımlılıkları yükleyin:
+   ```bash
+   pnpm install --frozen-lockfile
+   ```
+3. Yerel PostgreSQL `17.5` veritabanını başlatın:
+   ```bash
+   docker compose up -d
+   ```
+4. Geliştirme sunucusunu başlatın:
+   ```bash
+   pnpm dev
+   ```
+   Uygulama `http://localhost:3000` adresinde, sağlık kontrolü `http://localhost:3000/api/health` adresinde çalışır.
+
+### Kalite kontrolleri
+- Format kontrolü: `pnpm format:check`
+- Lint: `pnpm lint`
+- Tip kontrolü: `pnpm typecheck`
+- Birim testleri: `pnpm test`
+
+### GitHub güvenlik ayarları
+- Dependabot yapılandırması `.github/dependabot.yml` ile tanımlıdır.
+- **Secret scanning** ve **push protection** özelliklerini GitHub Repository → **Settings → Code security** altından etkinleştirin.
+
 > Sürüm notu: Bu paket, 16 Aralık 2026 itibarıyla proje başlangıç baz çizgisidir. Uygulamaya başlamadan önce Node.js ve paket sürümlerini resmi dağıtım kanallarından doğrulayın; `package-lock.json` üretildiğinde sürümleri kilitleyin.
