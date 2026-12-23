@@ -30,6 +30,14 @@ export default function HomePage() {
             Kulüp Yönetimi
           </Link>
         </div>
+        <footer className="mt-16 flex flex-wrap gap-4 border-t border-slate-200 pt-6 text-xs text-slate-500">
+          <Link href="/kullanim-kosullari" className="hover:underline">
+            Kullanım Koşulları
+          </Link>
+          <Link href="/gizlilik" className="hover:underline">
+            Gizlilik ve Veri Saklama
+          </Link>
+        </footer>
       </main>
     </div>
   );
