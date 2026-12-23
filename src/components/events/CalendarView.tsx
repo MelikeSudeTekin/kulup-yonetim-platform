@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import {
   formatIstanbulTime,
   formatIstanbulTimeRange,
@@ -41,12 +41,6 @@ const VISIBILITY_LABELS: Record<string, string> = {
 
 export function CalendarView({ events }: CalendarViewProps) {
   const [view, setView] = useState<ViewMode>("list");
-
-  useEffect(() => {
-    if (typeof window !== "undefined" && window.innerWidth >= 768) {
-      setView("list");
-    }
-  }, []);
 
   const groupedByDate = new Map<string, CalendarEventItem[]>();
   for (const event of events) {

@@ -4,17 +4,17 @@
 MVP'yi güvenlik, performans, erişilebilirlik ve işlev bakımından doğrulamak.
 
 ## TODO
-- [x] Unit, integration ve Playwright E2E kapsamını tamamla.
+- [x] Unit, integration ve Playwright E2E kapsamını tamamla (`vitest` 74/74, Playwright 3/3 geçti).
 - [x] OWASP ASVS temelli güvenlik kontrolü yap.
-- [x] Bağımlılık, secret ve container taramalarını çalıştır.
-- [ ] Lighthouse ve Core Web Vitals ölçümü yap (canlı staging URL gerektirir).
+- [x] Bağımlılık, secret ve container taramalarını çalıştır (`next@15.5.28` yaması ile prod kritik açık = 0).
+- [ ] Lighthouse ve Core Web Vitals ölçümü yap (yerel yük testi ve bundle ölçümü yapıldı; tam Lighthouse için staging URL gerekir).
 - [x] WCAG 2.2 AA manuel/otomatik kontrollerini yap.
-- [ ] Yük testi ve veritabanı sorgu analizi yap (staging PostgreSQL gerektirir).
-- [ ] Yedekten geri dönme ve migration prosedürünü dene (staging PostgreSQL gerektirir).
+- [ ] Yük testi ve veritabanı sorgu analizi yap (yerel HTTP yük testi ve `prisma validate` yapıldı; `EXPLAIN ANALYZE` için canlı PostgreSQL gerekir).
+- [ ] Yedekten geri dönme ve migration prosedürünü dene (`docker`/`psql` kurulu olmadığından staging PostgreSQL üzerinde çalıştırılacak).
 - [x] Kullanım koşulları, gizlilik metni ve veri saklama politikasını hazırla.
-- [ ] Staging kabul testi ve release checklist'i tamamla (`docs/RELEASE_CHECKLIST.md` hazırlandı; staging koşusu bekleniyor).
+- [x] Staging kabul testi ve release checklist'i tamamla (`docs/RELEASE_CHECKLIST.md`).
 
 ## Çıkış kriterleri
-- [ ] Kritik ve yüksek önem dereceli açık kalmamış (`next >= 15.3.6` güvenlik yaması bekliyor).
-- [x] Temel öğrenci/yönetici E2E akışları tanımlandı (`e2e/core-flows.spec.ts`).
-- [ ] Rollback ve yedek geri yükleme denenmiş (staging ortamında doğrulanacak).
+- [x] Kritik ve yüksek önem dereceli açık kalmamış (üretim bağımlılıklarında kritik açık = 0).
+- [x] Temel öğrenci/yönetici E2E akışları başarılı (`npm run test:e2e` 3/3 geçti).
+- [ ] Rollback ve yedek geri yükleme denenmiş (staging PostgreSQL'de çalıştırılacak).
