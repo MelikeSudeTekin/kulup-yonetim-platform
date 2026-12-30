@@ -22,6 +22,7 @@
     "db:migrate:dev": "prisma migrate dev",
     "db:migrate:deploy": "prisma migrate deploy",
     "db:seed": "prisma db seed",
+    "db:bootstrap": "tsx prisma/bootstrap-admin.ts",
     "db:studio": "prisma studio"
   },
   "prisma": {
@@ -36,6 +37,8 @@
     ]
   },
   "dependencies": {
+    "@capacitor/android": "^9.2.1",
+    "@capacitor/core": "^9.2.1",
     "@prisma/client": "6.9.0",
     "bcryptjs": "^3.0.3",
     "next": "15.5.28",
@@ -45,6 +48,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@capacitor/cli": "^9.2.1",
     "@eslint/eslintrc": "3.3.1",
     "@playwright/test": "1.52.0",
     "@tailwindcss/postcss": "4.1.8",

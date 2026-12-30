@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Kampüs Platformu</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --primary: #4338ca;
+      --primary-dark: #3730a3;
+      --primary-soft: #eef2ff;
+      --success-bg: #ecfdf5;
+      --success-text: #047857;
+      --success-border: #a7f3d0;
+      --danger-bg: #fef2f2;
+      --danger-text: #b91c1c;
+      --danger-border: #fecaca;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .bg-campus {
+      position: fixed;
+      inset: 0;
+      background-image: url('./campus-bg.jpg');
+      background-size: cover;
+      background-position: center;
+      opacity: 0.14;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      padding: env(safe-area-inset-top, 14px) 16px calc(86px + env(safe-area-inset-bottom, 12px));
+      max-width: 540px;
+      margin: 0 auto;
+    }
+    .app-shell.auth-mode {
+      padding-bottom: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .hero {
+      background: linear-gradient(135deg, #4338ca, #4f46e5, #7c3aed);
+      color: #fff;
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: 0 10px 24px rgba(67, 56, 202, 0.22);
+      margin-bottom: 14px;
+    }
+    .hero-sub { font-size: 12px; opacity: 0.88; margin: 0; }
+    .hero-title { font-size: 20px; font-weight: 700; margin: 4px 0 6px; }
+    .hero-desc { font-size: 12px; opacity: 0.92; margin: 0; line-height: 1.45; }
+    .input, .search-input {
+      width: 100%;
+      border: 1px solid var(--border);
+      background: var(--card);
+      border-radius: 14px;
+      padding: 11px 14px;
+      font-size: 13px;
+      color: var(--text);
+      outline: none;
+      margin-bottom: 10px;
+    }
+    .input:focus, .search-input:focus { border-color: var(--primary); }
+    .label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: #334155;
+      margin-bottom: 5px;
+    }
+    .cats {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 12px;
+      scrollbar-width: none;
+    }
+    .cats::-webkit-scrollbar { display: none; }
+    .cat-btn {
+      flex-shrink: 0;
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: #475569;
+      cursor: pointer;
+    }
+    .cat-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .card-title { font-size: 15px; font-weight: 700; margin: 6px 0 4px; color: var(--text); }
+    .card-meta { font-size: 12px; color: var(--muted); white-space: nowrap; }
+    .card-desc { font-size: 12.5px; color: #475569; line-height: 1.5; margin: 6px 0 0; }
+    .actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .btn {
+      border-radius: 12px;
+      padding: 8px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+    .btn-ghost {
+      background: #f8fafc;
+      border-color: var(--border);
+      color: #334155;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+    .btn-applied {
+      background: var(--success-bg);
+      color: var(--success-text);
+      border-color: var(--success-border);
+    }
+    .btn-danger {
+      background: var(--danger-bg);
+      color: var(--danger-text);
+      border-color: var(--danger-border);
+    }
+    .btn-full { width: 100%; padding: 11px 14px; font-size: 13px; }
+    .section-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin: 14px 0 8px;
+    }
+    .post-card {
+      background: #f5f7ff;
+      border: 1px solid #e0e7ff;
+      border-radius: 16px;
+      padding: 13px;
+      margin-bottom: 10px;
+    }
+    .notif-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 13px;
+      margin-bottom: 10px;
+      cursor: pointer;
+    }
+    .notif-btn.unread {
+      background: #f5f7ff;
+      border-color: #c7d2fe;
+    }
+    .error-box {
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      color: var(--danger-text);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 12px;
+      margin-bottom: 10px;
+    }
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: #f1f5f9;
+      padding: 4px;
+      border-radius: 14px;
+      margin-bottom: 14px;
+    }
+    .auth-tab {
+      border: none;
+      background: transparent;
+      border-radius: 10px;
+      padding: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .auth-tab.active {
+      background: var(--card);
+      color: var(--primary);
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
+    }
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      padding: 8px 8px calc(10px + env(safe-area-inset-bottom, 0px));
+      z-index: 50;
+    }
+    .bottom-grid {
+      max-width: 540px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+    }
+    .nav-btn {
+      position: relative;
+      background: transparent;
+      border: none;
+      border-radius: 12px;
+      padding: 6px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .nav-btn.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 700;
+    }
+    .nav-icon { font-size: 17px; line-height: 1.2; }
+    .dot {
+      position: absolute;
+      top: 5px;
+      right: 26%;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--primary);
+    }
+    .avatar {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 8px;
+    }
+    .row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 14px;
+      font-size: 13px;
+      border-bottom: 1px solid #f1f5f9;
+    }
+    .row:last-child { border-bottom: none; }
+  </style>
+</head>
+<body>
+  <div class="bg-campus" aria-hidden="true"></div>
+  <main id="app" class="app-shell"></main>
+
+  <nav id="bottom-nav" class="bottom-nav" style="display:none;">
+    <div class="bottom-grid">
+      <button data-tab="kesfet" class="nav-btn active">
+        <span class="nav-icon">🏛️</span>
+        <span>Keşfet</span>
+      </button>
+      <button data-tab="takvim" class="nav-btn">
+        <span class="nav-icon">📅</span>
+        <span>Takvim</span>
+      </button>
+      <button data-tab="bildirim" class="nav-btn">
+        <span class="nav-icon">🔔</span>
+        <span>Bildirim</span>
+        <span id="notif-dot" class="dot"></span>
+      </button>
+      <button data-tab="profil" class="nav-btn">
+        <span class="nav-icon">👤</span>
+        <span>Profil</span>
+      </button>
+    </div>
+  </nav>
+
+  <script>
+    const STORAGE_USER_KEY = "kampus_mobile_user";
+    const STORAGE_ACCOUNTS_KEY = "kampus_mobile_accounts";
+
+    const DEFAULT_ACCOUNTS = [
+      { email: "ogrenci@ornek.edu.tr", password: "Kampus123!", fullName: "Mehmet Kaya", roleLabel: "Öğrenci" },
+      { email: "kulup.baskani@ornek.edu.tr", password: "Kampus123!", fullName: "Ayşe Demir", roleLabel: "Kulüp Yöneticisi" },
+      { email: "sks.koordinator@ornek.edu.tr", password: "Kampus123!", fullName: "SKS Koordinatörü", roleLabel: "SKS Koordinatörü" },
+      { email: "admin@ornek.edu.tr", password: "Kampus123!", fullName: "Sistem Yöneticisi", roleLabel: "Sistem Yöneticisi" },
+    ];
+
+    function loadAccounts() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_ACCOUNTS_KEY) || "null");
+        if (Array.isArray(saved) && saved.length > 0) return saved;
+      } catch {}
+      return DEFAULT_ACCOUNTS;
+    }
+
+    function loadSessionUser() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_USER_KEY) || "null");
+      } catch {
+        return null;
+      }
+    }
+
+    const state = {
+      user: loadSessionUser(),
+      authMode: "login",
+      authError: "",
+      activeTab: "kesfet",
+      selectedClubSlug: null,
+      search: "",
+      category: "Tümü",
+      appliedClubs: new Set(["yazilim-kulubu"]),
+      rsvpEvents: new Set(),
+      unreadNotifs: new Set(["n1", "n2"]),
+    };
+
+    const clubs = [
+      {
+        slug: "yazilim-kulubu",
+        name: "Yazılım ve Açık Kaynak Kulübü",
+        category: "Teknoloji",
+        members: 148,
+        founded: "2019",
+        email: "yazilim@ornek.edu.tr",
+        summary: "Açık kaynak projeler, hackathonlar ve teknik atölyeler.",
+        about: "Kampüs genelinde yazılım geliştirme kültürünü yaygınlaştıran, her dönem düzenli atölyeler, kod inceleme buluşmaları ve üniversiteler arası hackathonlar düzenleyen öğrenci topluluğudur.",
+        history: [
+          { title: "Kampüs Hackathonu 2026 (48 Saat)", date: "Kasım 2026", note: "18 takım ve 72 öğrencinin katılımıyla kampüs içi ulaşım ve erişilebilirlik projeleri geliştirildi." },
+          { title: "Linux ve Git Başlangıç Kampı", date: "Ekim 2026", note: "110 yeni üyeye temel terminal, sürüm kontrolü ve açık kaynak katkı rehberi anlatıldı." }
+        ],
+        posts: [
+          { title: "Güz Dönemi Proje Takımları Açıldı", date: "18 Aralık 2026", body: "Web, Mobil ve Yapay Zekâ çalışma gruplarımıza katılmak için kulüp içi görev panosunu inceleyebilirsiniz." }
+        ]
+      },
+      {
+        slug: "fotografcilik-kulubu",
+        name: "Fotoğrafçılık Kulübü",
+        category: "Kültür",
+        members: 92,
+        founded: "2017",
+        email: "fotograf@ornek.edu.tr",
+        summary: "Kampüs içi/dışı fotoğraf gezileri ve sergi etkinlikleri.",
+        about: "Temel fotoğrafçılık, ışık-kompozisyon ve karanlık oda teknikleri üzerine eğitimler veren; dönem sonunda kampüs kültür merkezinde karma sergi açan topluluktur.",
+        history: [
+          { title: "Sonbahar Kampüs Karma Sergisi", date: "Kasım 2026", note: "Öğrencilerin çektiği 45 seçkin kare Rektörlük Fuaye Alanı'nda 1 hafta boyunca sergilendi." },
+          { title: "Tarihi Yarımada Fotoğraf Yürüyüşü", date: "Ekim 2026", note: "34 üyeyle sokak fotoğrafçılığı ve uzun pozlama pratiği yapıldı." }
+        ],
+        posts: [
+          { title: "Kış Gezisi Ekipman Listesi", date: "22 Aralık 2026", body: "Geziye tripod veya ekstra pil getirmek isteyen üyelerimiz etkinlik sayfasından detaylara ulaşabilir." }
+        ]
+      },
+      {
+        slug: "robotik-toplulugu",
+        name: "Robotik ve Yapay Zekâ",
+        category: "Teknoloji",
+        members: 114,
+        founded: "2020",
+        email: "robotik@ornek.edu.tr",
+        summary: "Otonom araçlar, ROS atölyeleri ve ulusal yarışmalar.",
+        about: "Gömülü sistemler, otonom drone ve görüntü işleme alanlarında proje geliştiren mühendislik ve fen öğrencilerini bir araya getirir.",
+        history: [
+          { title: "Ulusal İHA Yarışması Finali", date: "Eylül 2026", note: "Takımımız otonom görev kategorisinde Türkiye 4.'sü olarak ödüle layık görüldü." }
+        ],
+        posts: [
+          { title: "Laboratuvar Çalışma Saatleri Güncellendi", date: "15 Aralık 2026", body: "Mühendislik B-104 atölyesi hafta içi 17:00–21:00 arası üye takımlara açıktır." }
+        ]
+      },
+      {
+        slug: "dagcilik-kulubu",
+        name: "Doğa Sporları ve Dağcılık",
+        category: "Spor",
+        members: 76,
+        founded: "2018",
+        email: "dogasporlari@ornek.edu.tr",
+        summary: "Hafta sonu doğa yürüyüşleri ve kamp etkinlikleri.",
+        about: "Güvenli doğa yürüyüşü, temel kampçılık ve ilkyardım eğitimleriyle öğrencileri doğayla buluşturan spor kulübüdür.",
+        history: [
+          { title: "Sonbahar Kampı ve Yön Bulma Eğitimi", date: "Ekim 2026", note: "42 öğrencinin katılımıyla 2 günlük kamp ve harita-pusula eğitimi tamamlandı." }
+        ],
+        posts: [
+          { title: "Kış Yürüyüşü Sağlık ve Ekipman Onayı", date: "20 Aralık 2026", body: "Etkinliklere katılacak üyelerin temel ekipman kontrol listesini tamamlaması gerekmektedir." }
+        ]
+      }
+    ];
+
+    const events = [
+      { id: "e1", title: "Git ve Açık Kaynak Atölyesi", club: "Yazılım ve Açık Kaynak Kulübü", date: "3 Ocak · 14:00", venue: "Mühendislik B-201", spots: "28 / 40 kişi" },
+      { id: "e2", title: "Kış Kampüsü Fotoğraf Gezisi", club: "Fotoğrafçılık Kulübü", date: "6 Ocak · 11:00", venue: "Merkez Avlu", spots: "15 / 25 kişi" }
+    ];
+
+    const notifications = [
+      { id: "n1", title: "Üyelik Başvurun Onaylandı", body: "Yazılım ve Açık Kaynak Kulübü başvurunuz kabul edildi.", time: "12 dk önce" },
+      { id: "n2", title: "Yeni Etkinlik Duyurusu", body: "Git ve Açık Kaynak Atölyesi kayıtları açıldı.", time: "2 sa önce" },
+      { id: "n3", title: "Anket Hatırlatması", body: "Son katıldığın etkinliği değerlendirmeyi unutma.", time: "Dün" }
+    ];
+
+    function getInitials(name) {
+      return (name || "KP")
+        .split(" ")
+        .filter(Boolean)
+        .slice(0, 2)
+        .map((p) => p[0].toUpperCase())
+        .join("");
+    }
+
+    function renderAuth() {
+      const isLogin = state.authMode === "login";
+      return `
+        <div class="hero">
+          <p class="hero-sub">Kampüs Etkileşim ve Kulüp Yönetimi</p>
+          <h1 class="hero-title">Kampüs Platformu</h1>
+          <p class="hero-desc">Kulüpleri keşfetmek, başvurmak ve etkinlikleri takip etmek için hesabına giriş yap.</p>
+        </div>
+
+        <div class="card">
+          <div class="auth-tabs">
+            <button id="tab-login" class="auth-tab ${isLogin ? "active" : ""}">Giriş Yap</button>
+            <button id="tab-register" class="auth-tab ${!isLogin ? "active" : ""}">Kayıt Ol</button>
+          </div>
+
+          ${state.authError ? `<div class="error-box">${state.authError}</div>` : ""}
+
+          ${isLogin ? `
+            <form id="login-form">
+              <label class="label" for="login-email">E-posta Adresi</label>
+              <input id="login-email" class="input" type="email" required placeholder="ogrenci@ornek.edu.tr" />
+              <label class="label" for="login-pass">Parola</label>
+              <input id="login-pass" class="input" type="password" required placeholder="••••••••" />
+              <button type="submit" class="btn btn-primary btn-full" style="margin-top:4px;">Giriş Yap</button>
+            </form>
+            <div class="section-label">Hızlı Test Hesapları (Parola: Kampus123!)</div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;">
+              <button type="button" data-quick="ogrenci@ornek.edu.tr" class="btn btn-ghost quick-fill">Öğrenci</button>
+              <button type="button" data-quick="kulup.baskani@ornek.edu.tr" class="btn btn-ghost quick-fill">Kulüp Yöneticisi</button>
+              <button type="button" data-quick="sks.koordinator@ornek.edu.tr" class="btn btn-ghost quick-fill">Koordinatör</button>
+            </div>
+          ` : `
+            <form id="register-form">
+              <label class="label" for="reg-name">Ad Soyad</label>
+              <input id="reg-name" class="input" type="text" required placeholder="Adınız Soyadınız" />
+              <label class="label" for="reg-email">Üniversite E-postası</label>
+              <input id="reg-email" class="input" type="email" required placeholder="ad.soyad@ornek.edu.tr" />
+              <label class="label" for="reg-pass">Parola (en az 6 karakter)</label>
+              <input id="reg-pass" class="input" type="password" required minlength="6" placeholder="••••••••" />
+              <button type="submit" class="btn btn-primary btn-full" style="margin-top:4px;">Hesap Oluştur</button>
+            </form>
+          `}
+        </div>
+      `;
+    }
+
+    function renderKesfet() {
+      const firstName = (state.user?.fullName || "Öğrenci").split(" ")[0];
+      const cats = ["Tümü", "Teknoloji", "Kültür", "Spor"];
+      const filtered = clubs.filter((c) => {
+        const matchCat = state.category === "Tümü" || c.category === state.category;
+        const matchQ = !state.search || c.name.toLowerCase().includes(state.search.toLowerCase());
+        return matchCat && matchQ;
+      });
+
+      return `
+        <div class="hero">
+          <p class="hero-sub">Kampüs Platformu · ${state.user?.roleLabel || "Öğrenci"}</p>
+          <h1 class="hero-title">Merhaba, ${firstName} 👋</h1>
+          <p class="hero-desc">Kulüpleri keşfet, geçmiş etkinliklerini incele ve tek dokunuşla başvur.</p>
+        </div>
+        <input id="club-search" class="search-input" type="text" value="${state.search}" placeholder="Kulüp ara..." />
+        <div class="cats">
+          ${cats.map((cat) => `<button data-cat="${cat}" class="cat-btn ${state.category === cat ? "active" : ""}">${cat}</button>`).join("")}
+        </div>
+        ${filtered.map((c) => {
+          const applied = state.appliedClubs.has(c.slug);
+          return `
+            <div class="card">
+              <div class="card-top">
+                <div>
+                  <span class="badge">${c.category}</span>
+                  <h2 class="card-title">${c.name}</h2>
+                </div>
+                <span class="card-meta">${c.members} üye</span>
+              </div>
+              <p class="card-desc">${c.summary}</p>
+              <div class="actions">
+                <button data-inspect="${c.slug}" class="btn btn-ghost inspect-btn">İncele →</button>
+                <button data-apply="${c.slug}" class="btn apply-btn ${applied ? "btn-applied" : "btn-primary"}">${applied ? "✓ Başvuruldu" : "Katıl / Başvur"}</button>
+              </div>
+            </div>
+          `;
+        }).join("")}
+      `;
+    }
+
+    function renderClubDetail(slug) {
+      const c = clubs.find((x) => x.slug === slug);
+      if (!c) return renderKesfet();
+      const applied = state.appliedClubs.has(c.slug);
+      return `
+        <button id="back-to-clubs" class="btn btn-ghost" style="margin-bottom:12px;">← Kulüplere Dön</button>
+        <div class="hero">
+          <p class="hero-sub">${c.category} · Kuruluş ${c.founded} · ${c.members} üye</p>
+          <h1 class="hero-title">${c.name}</h1>
+          <p class="hero-desc">${c.email}</p>
+        </div>
+        <div class="card">
+          <div class="section-label" style="margin-top:0;">Kulüp Hakkında</div>
+          <p class="card-desc">${c.about}</p>
+        </div>
+        <div class="section-label">Geçmiş Etkinlikler ve Yapılanlar</div>
+        ${c.history.map((h) => `
+          <div class="card">
+            <div class="card-top">
+              <strong style="font-size:13px;">${h.title}</strong>
+              <span class="badge">${h.date}</span>
+            </div>
+            <p class="card-desc">${h.note}</p>
+          </div>
+        `).join("")}
+        <div class="section-label">Son Duyuru ve Yazılar</div>
+        ${c.posts.map((p) => `
+          <div class="post-card">
+            <div class="card-top">
+              <strong style="font-size:13px;">${p.title}</strong>
+              <span class="card-meta">${p.date}</span>
+            </div>
+            <p class="card-desc">${p.body}</p>
+          </div>
+        `).join("")}
+        <button data-apply="${c.slug}" class="btn btn-full apply-btn ${applied ? "btn-applied" : "btn-primary"}">
+          ${applied ? "✓ Başvuruldu" : "Kulübe Katıl / Başvur"}
+        </button>
+      `;
+    }
+
+    function renderTakvim() {
+      return `
+        <h1 style="font-size:18px;font-weight:700;margin:4px 0 12px;">Ortak Etkinlik Takvimi</h1>
+        ${events.map((e) => {
+          const going = state.rsvpEvents.has(e.id);
+          return `
+            <div class="card">
+              <span class="badge">${e.date}</span>
+              <h2 class="card-title">${e.title}</h2>
+              <p class="card-desc">${e.club}</p>
+              <div class="card-top" style="margin-top:10px;font-size:12px;color:#64748b;">
+                <span>📍 ${e.venue}</span>
+                <span>${e.spots}</span>
+              </div>
+              <button data-rsvp="${e.id}" class="btn btn-full rsvp-btn ${going ? "btn-applied" : "btn-primary"}" style="margin-top:12px;">
+                ${going ? "✓ Katılacağım (RSVP)" : "Etkinliğe Katıl"}
+              </button>
+            </div>
+          `;
+        }).join("")}
+      `;
+    }
+
+    function renderBildirim() {
+      return `
+        <h1 style="font-size:18px;font-weight:700;margin:4px 0 12px;">Bildirimler</h1>
+        ${notifications.map((n) => {
+          const unread = state.unreadNotifs.has(n.id);
+          return `
+            <button data-notif="${n.id}" class="notif-btn ${unread ? "unread" : ""}">
+              <div class="card-top">
+                <strong style="font-size:13px;color:#0f172a;">${n.title}</strong>
+                <span class="card-meta">${n.time}</span>
+              </div>
+              <p class="card-desc">${n.body}</p>
+            </button>
+          `;
+        }).join("")}
+      `;
+    }
+
+    function renderProfil() {
+      return `
+        <div class="card" style="text-align:center;padding:20px;">
+          <div class="avatar">${getInitials(state.user?.fullName)}</div>
+          <h1 style="font-size:17px;font-weight:700;margin:0;">${state.user?.fullName || "Kullanıcı"}</h1>
+          <p class="card-meta" style="margin:4px 0 10px;">${state.user?.email || ""}</p>
+          <span class="badge">${state.user?.roleLabel || "Öğrenci"}</span>
+        </div>
+        <div class="card" style="padding:0;">
+          <div class="row"><span>Başvurulan Kulüpler</span><strong style="color:var(--primary);">${state.appliedClubs.size}</strong></div>
+          <div class="row"><span>Katılınacak Etkinlikler</span><strong style="color:var(--primary);">${state.rsvpEvents.size}</strong></div>
+          <div class="row"><span>Okunmamış Bildirim</span><strong style="color:var(--primary);">${state.unreadNotifs.size}</strong></div>
+        </div>
+        <button id="logout-btn" class="btn btn-danger btn-full" style="margin-top:8px;">
+          Çıkış Yap
+        </button>
+      `;
+    }
+
+    function bindAuthEvents() {
+      const tabLogin = document.getElementById("tab-login");
+      const tabRegister = document.getElementById("tab-register");
+      if (tabLogin) tabLogin.addEventListener("click", () => { state.authMode = "login"; state.authError = ""; render(); });
+      if (tabRegister) tabRegister.addEventListener("click", () => { state.authMode = "register"; state.authError = ""; render(); });
+
+      document.querySelectorAll(".quick-fill").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const emailInput = document.getElementById("login-email");
+          const passInput = document.getElementById("login-pass");
+          if (emailInput) emailInput.value = btn.dataset.quick;
+          if (passInput) passInput.value = "Kampus123!";
+        });
+      });
+
+      const loginForm = document.getElementById("login-form");
+      if (loginForm) {
+        loginForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const email = document.getElementById("login-email").value.trim().toLowerCase();
+          const password = document.getElementById("login-pass").value;
+          const account = loadAccounts().find((a) => a.email === email && a.password === password);
+          if (!account) {
+            state.authError = "E-posta veya parola hatalı.";
+            render();
+            return;
+          }
+          state.user = { email: account.email, fullName: account.fullName, roleLabel: account.roleLabel };
+          localStorage.setItem(STORAGE_USER_KEY, JSON.stringify(state.user));
+          state.authError = "";
+          state.activeTab = "kesfet";
+          state.selectedClubSlug = null;
+          render();
+        });
+      }
+
+      const registerForm = document.getElementById("register-form");
+      if (registerForm) {
+        registerForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const fullName = document.getElementById("reg-name").value.trim();
+          const email = document.getElementById("reg-email").value.trim().toLowerCase();
+          const password = document.getElementById("reg-pass").value;
+          const accounts = loadAccounts();
+          if (accounts.some((a) => a.email === email)) {
+            state.authError = "Bu e-posta adresi zaten kayıtlı.";
+            render();
+            return;
+          }
+          const created = { email, password, fullName, roleLabel: "Öğrenci" };
+          accounts.push(created);
+          localStorage.setItem(STORAGE_ACCOUNTS_KEY, JSON.stringify(accounts));
+          state.user = { email: created.email, fullName: created.fullName, roleLabel: created.roleLabel };
+          localStorage.setItem(STORAGE_USER_KEY, JSON.stringify(state.user));
+          state.authError = "";
+          state.activeTab = "kesfet";
+          state.selectedClubSlug = null;
+          render();
+        });
+      }
+    }
+
+    function render() {
+      const app = document.getElementById("app");
+      const nav = document.getElementById("bottom-nav");
+
+      if (!state.user) {
+        app.className = "app-shell auth-mode";
+        nav.style.display = "none";
+        app.innerHTML = renderAuth();
+        bindAuthEvents();
+        return;
+      }
+
+      app.className = "app-shell";
+      nav.style.display = "block";
+
+      if (state.activeTab === "kesfet") {
+        app.innerHTML = state.selectedClubSlug ? renderClubDetail(state.selectedClubSlug) : renderKesfet();
+      } else if (state.activeTab === "takvim") app.innerHTML = renderTakvim();
+      else if (state.activeTab === "bildirim") app.innerHTML = renderBildirim();
+      else app.innerHTML = renderProfil();
+
+      document.querySelectorAll(".nav-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.tab === state.activeTab);
+      });
+
+      const dot = document.getElementById("notif-dot");
+      if (dot) dot.style.display = state.unreadNotifs.size > 0 ? "block" : "none";
+
+      const searchEl = document.getElementById("club-search");
+      if (searchEl) {
+        searchEl.addEventListener("input", (e) => {
+          state.search = e.target.value;
+          render();
+          const next = document.getElementById("club-search");
+          if (next) {
+            next.focus();
+            next.setSelectionRange(state.search.length, state.search.length);
+          }
+        });
+      }
+
+      const backBtn = document.getElementById("back-to-clubs");
+      if (backBtn) {
+        backBtn.addEventListener("click", () => { state.selectedClubSlug = null; render(); });
+      }
+      const logoutBtn = document.getElementById("logout-btn");
+      if (logoutBtn) {
+        logoutBtn.addEventListener("click", () => {
+          localStorage.removeItem(STORAGE_USER_KEY);
+          state.user = null;
+          state.selectedClubSlug = null;
+          state.activeTab = "kesfet";
+          render();
+        });
+      }
+      document.querySelectorAll(".inspect-btn").forEach((b) =>
+        b.addEventListener("click", () => { state.selectedClubSlug = b.dataset.inspect; render(); })
+      );
+      document.querySelectorAll(".cat-btn").forEach((b) =>
+        b.addEventListener("click", () => { state.category = b.dataset.cat; render(); })
+      );
+      document.querySelectorAll(".apply-btn").forEach((b) =>
+        b.addEventListener("click", () => {
+          const slug = b.dataset.apply;
+          if (state.appliedClubs.has(slug)) state.appliedClubs.delete(slug);
+          else state.appliedClubs.add(slug);
+          render();
+        })
+      );
+      document.querySelectorAll(".rsvp-btn").forEach((b) =>
+        b.addEventListener("click", () => {
+          const id = b.dataset.rsvp;
+          if (state.rsvpEvents.has(id)) state.rsvpEvents.delete(id);
+          else state.rsvpEvents.add(id);
+          render();
+        })
+      );
+      document.querySelectorAll(".notif-btn").forEach((b) =>
+        b.addEventListener("click", () => {
+          state.unreadNotifs.delete(b.dataset.notif);
+          render();
+        })
+      );
+    }
+
+    document.querySelectorAll(".nav-btn").forEach((btn) =>
+      btn.addEventListener("click", () => {
+        state.activeTab = btn.dataset.tab;
+        state.selectedClubSlug = null;
+        render();
+      })
+    );
+
+    render();
+  </script>
+</body>
+</html>

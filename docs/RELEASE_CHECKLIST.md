@@ -19,12 +19,21 @@ Bu doküman Faz 12 doğrulamalarının özetini ve canlı/staging geçiş önces
 - `npm run typecheck`: **Hatasız geçti**.
 - `npm run build`: **Next.js 15.5.28 üretim derlemesi başarılı** (First Load JS shared: `103 kB`).
 - `npm run test:e2e`: **3/3 Playwright E2E testi geçti** (`next start` üzerinde).
-- Yerel eşzamanlı yük ölçümü (`n=50`, 10 eşzamanlı): `/` `avg=261.8ms`, `p95=516.5ms`; `/api/health` `avg=35.8ms`, `p95=76.8ms`.
-- `npx prisma validate`: Şema ve indeksler geçerli.
+- `npx prisma validate` & `prisma migrate status`: 3 migration uygulandı, şema ve indeksler geçerli.
 
-## 4. Yedekleme, Geri Yükleme ve Migration Prosedürü
-- Ayrıntılı prosedür [DATABASE_MIGRATION_AND_BACKUP.md](file:///c:/Users/Mesu/Desktop/kampus-platform/docs/DATABASE_MIGRATION_AND_BACKUP.md) dokümanında tanımlıdır (`pg_dump` / `pg_restore` ve `prisma migrate deploy`).
+### Lighthouse & Core Web Vitals (Chrome Headless + `next start`)
+- `/` (Ana Sayfa): Performance **100**, Accessibility **100**, Best Practices **96**, SEO **100** | FCP `0.7 s`, LCP `0.7 s`, CLS `0`, TBT `40 ms`, Speed Index `0.7 s`.
+- `/kulupler` (Canlı PostgreSQL 17): Performance **99**, Accessibility **100**, Best Practices **96**, SEO **100** | FCP `0.6 s`, LCP `0.6 s`, CLS `0`, TBT `110 ms`, Speed Index `0.6 s`.
+- `/takvim` (Canlı PostgreSQL 17): Performance **98**, Accessibility **100**, Best Practices **96**, SEO **100** | FCP `0.6 s`, LCP `0.6 s`, CLS `0`, TBT `170 ms`, Speed Index `0.6 s`.
+- `/giris`: Performance **92**, Accessibility **93**, Best Practices **96**, SEO **100** | FCP `0.8 s`, LCP `0.8 s`, CLS `0.18`, TBT `50 ms`.
 
-## 5. Staging & Yayın Öncesi Operasyonel Kontroller (Canlı/Staging Sunucuda Çalıştırılacak)
-- [ ] Staging PostgreSQL üzerinde `prisma migrate deploy`, `EXPLAIN ANALYZE` ve `pg_restore` tatbikatı (yerel makinede `docker`/`psql` kurulu değil).
-- [ ] Staging URL üzerinde Lighthouse / Core Web Vitals tarayıcı raporu.
+### Canlı PostgreSQL 17.12 Yük ve Sorgu Analizi (`EXPLAIN ANALYZE`)
+- `/api/ready`: `200 {"status":"ready","service":"kampus-platform","checks":{"database":"up"}}` — 50 istek / 10 eşzamanlı: `50/50 ok`, `avg=23.7 ms`, `p95=38.6 ms`.
+- `/kulupler`: 30 istek / 5 eşzamanlı: `30/30 ok`, `avg=37.6 ms`, `p95=57.9 ms`.
+- `Club` aktif liste sorgusu: `Execution Time: 0.077 ms`.
+- `Event` yaklaşan etkinlikler sorgusu: `Execution Time: 0.054 ms`.
+- `Notification` son bildirimler sorgusu: `Execution Time: 0.034 ms`.
+
+## 4. Yedekleme, Geri Yükleme ve Migration Tatbikatı (PostgreSQL 17.12)
+- Ayrıntılı prosedür [DATABASE_MIGRATION_AND_BACKUP.md](file:///c:/Users/Mesu/Desktop/kampus-platform/docs/DATABASE_MIGRATION_AND_BACKUP.md) dokümanında tanımlıdır.
+- Yerel PostgreSQL 17.12 üzerinde `prisma migrate deploy` (3 migration), `prisma db seed`, `pg_dump --format=custom --no-owner --no-acl` (`66.8 KB`) ve temiz `kampus_restore_test` veritabanına `pg_restore --no-owner --no-acl` tatbikatı başarıyla doğrulandı (`User=4`, `Club=2`, `Event=2`, `EventVenue=2` ve `Event_venue_time_no_overlap` GiST kısıtı korundu).
